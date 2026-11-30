@@ -58,7 +58,7 @@ Live: https://lives-of-others.com · Admin: /admin · Two developers (Or, Lev), 
   any other page is `donation`. paymentDesc = the Grow page "title".
 - Those donation-page links are also shared off the site (30.11: ~40% of "site" donations had no site click). A trigger sets
   `payments.site_click` = a `site_events` 'pay' click in the 15 min before. "מדפי האתר", site_stats and `site_money()` (per-period
-  totals on the Payments page) count adoption/gift/birthday + donation pages with `site_click is not false` (null = before 12.11).
+  totals on the Payments page) count adoption/gift/birthday + donation pages with `site_click` true; null (before 12.11) = unknown, shown apart.
 
 ## Rules & gotchas
 - Admin guide (`src/admin/pages/Guide.tsx`, admin → מדריך) is the staff's manual: any change to how the admin works,
