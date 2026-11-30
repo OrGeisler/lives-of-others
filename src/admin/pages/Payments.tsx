@@ -10,26 +10,33 @@ type Payment = {
   id: string; kind: string; sum: number | null; status: string | null; asmachta: string | null; receipt_url: string | null
   payer_name: string | null; payer_phone: string | null; payer_email: string | null; needs_review: boolean
   paid_at: string | null; created_at: string; dogs?: { name: string } | null
-  source_link?: string | null; raw?: { paymentDesc?: string; transactionType?: string } | null
+  source_link?: string | null; site_click?: boolean | null; raw?: { paymentDesc?: string; transactionType?: string } | null
 }
 // Grow pages the site sends people to (matched by page title in grow-webhook); everything else is a general donation
 const SITE_KINDS = ['virtual', 'gift', 'birthday', 'site_donation', 'memorial', 'items']
+// Donation pages (general donation, memorial, equipment): their links are also shared outside the site, so a payment
+// counts as "from the site" only if a site payment button was clicked in the 15 minutes before it (payments.site_click).
+const DONATION_KINDS = ['site_donation', 'memorial', 'items']
+type Money = { site_sum: number; site_n: number; other_sum: number; other_n: number }
+const PERIODS: [string, string][] = [['month', 'החודש'], ['prev_month', 'החודש הקודם'], ['d7', '7 הימים האחרונים'], ['d30', '30 הימים האחרונים']]
 const KIND: Record<string, string> = { virtual: 'אימוץ וירטואלי', gift: 'מתנה', birthday: 'יום הולדת', donation: 'תרומה (דף אחר ב-Grow)', site_donation: 'תרומה מהאתר', memorial: 'הנצחה', items: 'תרומה לציוד' }
 
 export default function Payments() {
   const dogs = useDogsLite()
   const [list, setList] = useState<Payment[] | null>(null)
   const [all, setAll] = useState(false) // default: only the site's own Grow pages
+  const [money, setMoney] = useState<Record<string, Money> | null>(null)
   const [match, setMatch] = useState<Payment | null>(null)
   const [dogId, setDogId] = useState('')
   const [tier, setTier] = useState(50)
 
   const refresh = async () => {
     let q = supabase.from('payments').select('*, dogs(name)')
-    if (!all) q = q.in('kind', SITE_KINDS)
+    if (!all) q = q.in('kind', SITE_KINDS).or('kind.in.(virtual,gift,birthday),site_click.not.is.false')
     const { data } = await q.order('needs_review', { ascending: false }).order('created_at', { ascending: false }).limit(200)
     setList((data ?? []) as Payment[])
   }
+  useEffect(() => { supabase.rpc('site_money').then(({ data }) => setMoney(data as Record<string, Money> | null)) }, [])
   useEffect(() => { refresh() }, [all]) // eslint-disable-line react-hooks/exhaustive-deps
 
   // Candidates a payment can be linked to: adoptions/gifts that filled our form but are still waiting for payment
@@ -65,9 +72,21 @@ export default function Payments() {
     <>
       <PageHead title="תשלומים" />
       <Help>
-        כאן מופיעים התשלומים מדפי התשלום <b>שהאתר שולח אליהם</b>: אימוץ וירטואלי, אימוץ במתנה, יום הולדת, דף התרומה הכללי, ההנצחות ותרומה לציוד.
+        כאן מופיעים התשלומים <b>שהגיעו מהאתר</b>: אימוץ וירטואלי, אימוץ במתנה, יום הולדת, ותרומות מדף התרומה הכללי, ההנצחות ותרומה לציוד
+        כשמישהו לחץ באתר על כפתור התשלום רגע לפני. מי ששילם באותם דפים מקישור ששותף במקום אחר (פייסבוק, וואטסאפ) מופיע רק ב"כל התשלומים", עם הסימון "הגיע ממקום אחר".
         כשהמערכת לא יודעת לשייך תשלום לבד — הוא מופיע למעלה עם <b>"צריך שיוך"</b>, ובוחרים לאיזה אימוץ או מתנה הוא שייך.
       </Help>
+      {money && (
+        <div className="ad-cards">
+          {PERIODS.map(([k, label]) => money[k] && (
+            <div key={k} className="ad-card ok">
+              <span className="ad-card-num">{shekel(money[k].site_sum)}</span>
+              <span className="ad-card-label">נתרם מהאתר · {label}</span>
+              <span className="ad-muted">{money[k].site_n} תשלומים{money[k].other_n ? ` · ועוד ${shekel(money[k].other_sum)} (${money[k].other_n}) מאותם דפים שהגיעו ממקום אחר` : ''}</span>
+            </div>
+          ))}
+        </div>
+      )}
       <div className="ad-filters">
         <button className={`ad-btn sm${all ? ' ghost' : ' primary'}`} onClick={() => setAll(false)}>מדפי האתר</button>
         <button className={`ad-btn sm${all ? ' primary' : ' ghost'}`} onClick={() => setAll(true)}>כל התשלומים מ-Grow (כולל תרומות כלליות)</button>
@@ -78,7 +97,7 @@ export default function Payments() {
             <div key={p.id} className={`ad-row${p.needs_review ? ' review' : ''}`}>
               <div className="ad-row-main">
                 <b>{p.payer_name ?? '—'} · {shekel(p.sum)}</b>
-                <span>{p.source_link === 'TEST' && <span className="ad-tag gray">🧪 בדיקה</span>}{KIND[p.kind] ?? p.kind}{p.raw?.paymentDesc ? ` · ${p.raw.paymentDesc}` : ''}{p.raw?.transactionType ? ` · ${p.raw.transactionType}` : ''}{p.dogs?.name ? ` · ${p.dogs.name}` : ''} · {fmtDate(p.paid_at ?? p.created_at)}{p.asmachta ? ` · אסמכתא ${p.asmachta}` : ''}</span>
+                <span>{p.source_link === 'TEST' && <span className="ad-tag gray">🧪 בדיקה</span>}{KIND[p.kind] ?? p.kind}{DONATION_KINDS.includes(p.kind) && p.site_click === false ? ' · 🔗 הגיע ממקום אחר (לא מכפתור באתר)' : ''}{p.raw?.paymentDesc ? ` · ${p.raw.paymentDesc}` : ''}{p.raw?.transactionType ? ` · ${p.raw.transactionType}` : ''}{p.dogs?.name ? ` · ${p.dogs.name}` : ''} · {fmtDate(p.paid_at ?? p.created_at)}{p.asmachta ? ` · אסמכתא ${p.asmachta}` : ''}</span>
                 <span className="ad-muted" dir="ltr">{[p.payer_phone, p.payer_email].filter(Boolean).join(' · ')}</span>
               </div>
               {p.receipt_url && <a className="ad-btn ghost sm" href={p.receipt_url} target="_blank" rel="noopener">🧾 קבלה</a>}
