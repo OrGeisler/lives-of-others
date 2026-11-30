@@ -17,7 +17,7 @@ const SITE_KINDS = ['virtual', 'gift', 'birthday', 'site_donation', 'memorial', 
 // Donation pages (general donation, memorial, equipment): their links are also shared outside the site, so a payment
 // counts as "from the site" only if a site payment button was clicked in the 15 minutes before it (payments.site_click).
 const DONATION_KINDS = ['site_donation', 'memorial', 'items']
-type Money = { site_sum: number; site_n: number; other_sum: number; other_n: number }
+type Money = { site_sum: number; site_n: number; other_sum: number; other_n: number; unknown_sum: number; unknown_n: number }
 const PERIODS: [string, string][] = [['month', 'החודש'], ['prev_month', 'החודש הקודם'], ['d7', '7 הימים האחרונים'], ['d30', '30 הימים האחרונים']]
 const KIND: Record<string, string> = { virtual: 'אימוץ וירטואלי', gift: 'מתנה', birthday: 'יום הולדת', donation: 'תרומה (דף אחר ב-Grow)', site_donation: 'תרומה מהאתר', memorial: 'הנצחה', items: 'תרומה לציוד' }
 
@@ -32,7 +32,7 @@ export default function Payments() {
 
   const refresh = async () => {
     let q = supabase.from('payments').select('*, dogs(name)')
-    if (!all) q = q.in('kind', SITE_KINDS).or('kind.in.(virtual,gift,birthday),site_click.not.is.false')
+    if (!all) q = q.in('kind', SITE_KINDS).or('kind.in.(virtual,gift,birthday),site_click.is.true')
     const { data } = await q.order('needs_review', { ascending: false }).order('created_at', { ascending: false }).limit(200)
     setList((data ?? []) as Payment[])
   }
@@ -82,7 +82,7 @@ export default function Payments() {
             <div key={k} className="ad-card ok">
               <span className="ad-card-num">{shekel(money[k].site_sum)}</span>
               <span className="ad-card-label">נתרם מהאתר · {label}</span>
-              <span className="ad-muted">{money[k].site_n} תשלומים{money[k].other_n ? ` · ועוד ${shekel(money[k].other_sum)} (${money[k].other_n}) מאותם דפים שהגיעו ממקום אחר` : ''}</span>
+              <span className="ad-muted">{money[k].site_n} תשלומים{money[k].other_n ? ` · ועוד ${shekel(money[k].other_sum)} (${money[k].other_n}) מאותם דפים שהגיעו ממקום אחר` : ''}{money[k].unknown_n ? ` · ${shekel(money[k].unknown_sum)} (${money[k].unknown_n}) לפני 12.11, לא ידוע מאיפה` : ''}</span>
             </div>
           ))}
         </div>
@@ -97,7 +97,7 @@ export default function Payments() {
             <div key={p.id} className={`ad-row${p.needs_review ? ' review' : ''}`}>
               <div className="ad-row-main">
                 <b>{p.payer_name ?? '—'} · {shekel(p.sum)}</b>
-                <span>{p.source_link === 'TEST' && <span className="ad-tag gray">🧪 בדיקה</span>}{KIND[p.kind] ?? p.kind}{DONATION_KINDS.includes(p.kind) && p.site_click === false ? ' · 🔗 הגיע ממקום אחר (לא מכפתור באתר)' : ''}{p.raw?.paymentDesc ? ` · ${p.raw.paymentDesc}` : ''}{p.raw?.transactionType ? ` · ${p.raw.transactionType}` : ''}{p.dogs?.name ? ` · ${p.dogs.name}` : ''} · {fmtDate(p.paid_at ?? p.created_at)}{p.asmachta ? ` · אסמכתא ${p.asmachta}` : ''}</span>
+                <span>{p.source_link === 'TEST' && <span className="ad-tag gray">🧪 בדיקה</span>}{KIND[p.kind] ?? p.kind}{DONATION_KINDS.includes(p.kind) && p.site_click === false ? ' · 🔗 הגיע ממקום אחר (לא מכפתור באתר)' : DONATION_KINDS.includes(p.kind) && p.site_click == null ? ' · ❔ לפני 12.11, לא ידוע מאיפה' : ''}{p.raw?.paymentDesc ? ` · ${p.raw.paymentDesc}` : ''}{p.raw?.transactionType ? ` · ${p.raw.transactionType}` : ''}{p.dogs?.name ? ` · ${p.dogs.name}` : ''} · {fmtDate(p.paid_at ?? p.created_at)}{p.asmachta ? ` · אסמכתא ${p.asmachta}` : ''}</span>
                 <span className="ad-muted" dir="ltr">{[p.payer_phone, p.payer_email].filter(Boolean).join(' · ')}</span>
               </div>
               {p.receipt_url && <a className="ad-btn ghost sm" href={p.receipt_url} target="_blank" rel="noopener">🧾 קבלה</a>}
