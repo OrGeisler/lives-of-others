@@ -63,6 +63,10 @@ Live: https://lives-of-others.com · Admin: /admin · Two developers (Or, Lev), 
   contains "דרך האתר" (no click matching; November keeps its click-matched values). The old general page (renamed in Grow
   "עמוד תרומה כללי - לינק truma") + the truma short link belong to the nonprofit (kind 'donation'). Grow dog-name dropdowns
   removed from the new virtual + gift pages (3.12): the dog comes from our checkout form, Grow never sends custom fields.
+- Working in the Grow admin (grow.website, session is per tab; Or logs in): page data (paymentLinkId, title, link) is in
+  each table row's React props (`__reactFiber…` → `memoizedProps.row`). Row ⋯ menus open by coordinates; before any save,
+  check the form header (עריכת/שכפול) and the אסמכתא id, because a misplaced click opened the wrong page twice (3.12).
+  Grow has no delete for pages, only "לינק פעיל: לא". Test a page with a ₪1 payment before switching site links.
 - Those donation-page links are also shared off the site (30.11: ~40% of "site" donations had no site click). A trigger sets
   `payments.site_click` = a `site_events` 'pay' click in the 15 min before. "מדפי האתר", site_stats and `site_money()` (per-period
   totals on the Payments page) count adoption/gift/birthday + donation pages with `site_click` true; null (before 12.11) = unknown, shown apart.
