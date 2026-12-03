@@ -1,5 +1,6 @@
 # Work log (newest first, one line per task: date · who · what)
 
+- 2026-12-03 · Or (Claude) · Grow's new pages (old close 31.12): duplicated the site's 8 pages (new site-only donate page 'תרומה דרך האתר' + virtual, gift, birthday, test, 3 memorials), ₪1 tests on test + donate page both reached admin, site links switched (links.ts, site_settings, fallen). Old 'עמוד תרומה כללי- אתר' no longer counted as site.
 - 2026-11-30 · Or (Claude) · Fix: donation-page payments before 12.11 (no click data) were counted as the site's (₪3,650 of November's ₪8,975); now 'unknown', shown apart.
 - 2026-11-30 · Or (Claude) · Payments: "from the site" now needs a site payment-button click in the 15 min before (payments.site_click, trigger + backfill since 12.11): 15 of 37 general-donation payments had none (link shared elsewhere). Payments page shows site totals for this month / last month / 7 / 30 days, plus the off-site amount; stats card uses the same rule; guide updated.
 - 2026-11-26 · Or (Claude) · New dog Yotam (יותם): Or's text as given (HE) + EN translation (checked by 2 reviewers), age 5, thank-you video, 5 photos = stills from the video (5,7,10,15 + close-up at 18.2s), captions and logo cropped off. Active, production redeployed so /dogs/yotam is in static HTML + sitemap; checked on iPhone (HE+EN, card).

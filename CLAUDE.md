@@ -56,6 +56,10 @@ Live: https://lives-of-others.com · Admin: /admin · Two developers (Or, Lev), 
 - Only the site's own pages (virtual/gift/birthday/test) are matched or flagged "צריך שיוך"; any other Grow page
   is never flagged. Site-linked donation pages get kinds by title (`DONATION_PAGES`: site_donation / memorial / items);
   any other page is `donation`. paymentDesc = the Grow page "title".
+- Grow pages (3.12): Grow closes old-system pages 31.12.2026 (old links = no `NzMwNzY~` prefix). The site's pages were
+  duplicated in Grow → Payment Links (row ⋯ → שכפול; a duplicate comes out new-format, same as "עמוד קבוע חדש") with the
+  SAME internal names (= paymentDesc), so matching is unchanged. Donate buttons → site-only page "תרומה דרך האתר" (always
+  site_click true); the old "עמוד תרומה כללי- אתר" + truma short link belong to the nonprofit now (kind 'donation').
 - Those donation-page links are also shared off the site (30.11: ~40% of "site" donations had no site click). A trigger sets
   `payments.site_click` = a `site_events` 'pay' click in the 15 min before. "מדפי האתר", site_stats and `site_money()` (per-period
   totals on the Payments page) count adoption/gift/birthday + donation pages with `site_click` true; null (before 12.11) = unknown, shown apart.
