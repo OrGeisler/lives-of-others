@@ -59,7 +59,8 @@ Live: https://lives-of-others.com · Admin: /admin · Two developers (Or, Lev), 
 - Grow pages (3.12): Grow closes old-system pages 31.12.2026 (old links = no `NzMwNzY~` prefix). The site's pages were
   duplicated in Grow → Payment Links (row ⋯ → שכפול; a duplicate comes out new-format, same as "עמוד קבוע חדש") with the
   SAME internal names (= paymentDesc), so matching is unchanged. Donate buttons → site-only page "תרומה דרך האתר" (always
-  site_click true; from 1.12 site_donation counts only from it, no click matching). The old general page (renamed in Grow
+  site_click true). Memorial buttons → new pages named "<memorial> - דרך האתר". Since 3.12 site_click = page name
+  contains "דרך האתר" (no click matching; November keeps its click-matched values). The old general page (renamed in Grow
   "עמוד תרומה כללי - לינק truma") + the truma short link belong to the nonprofit (kind 'donation'). Grow dog-name dropdowns
   removed from the new virtual + gift pages (3.12): the dog comes from our checkout form, Grow never sends custom fields.
 - Those donation-page links are also shared off the site (30.11: ~40% of "site" donations had no site click). A trigger sets

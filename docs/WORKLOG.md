@@ -1,5 +1,6 @@
 # Work log (newest first, one line per task: date · who · what)
 
+- 2026-12-03 · Or (Claude) · Site memorial pages in Grow renamed '<name> - דרך האתר'; site_click now = page name has 'דרך האתר' (old memorial pages = from elsewhere).
 - 2026-12-03 · Or (Claude) · From 1.12 'from the site' = only the new page 'תרומה דרך האתר' (December old-page payments → general donations; Or's ₪1+₪2 tests marked TEST). In Grow: old test page off, old general page renamed 'עמוד תרומה כללי - לינק truma', required dog-name dropdown removed from new virtual + gift pages (list was stale, Yotam missing).
 - 2026-12-03 · Or (Claude) · Grow's new pages (old close 31.12): duplicated the site's 8 pages (new site-only donate page 'תרומה דרך האתר' + virtual, gift, birthday, test, 3 memorials), ₪1 tests on test + donate page both reached admin, site links switched (links.ts, site_settings, fallen). Old 'עמוד תרומה כללי- אתר' no longer counted as site.
 - 2026-11-30 · Or (Claude) · Fix: donation-page payments before 12.11 (no click data) were counted as the site's (₪3,650 of November's ₪8,975); now 'unknown', shown apart.
