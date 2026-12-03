@@ -21,7 +21,7 @@ const ITEM_KIND: [RegExp, 'virtual' | 'gift' | 'birthday' | 'test'][] = [
 // Other Grow pages the site links to (donate page, memorial houses, equipment): shown in the admin, never matched
 const DONATION_PAGES: [RegExp, 'site_donation' | 'memorial' | 'items'][] = [
   [/^תרומה דרך האתר/, 'site_donation'], // 3.12: Grow page linked ONLY from the site's donate buttons (Grow's new-format pages)
-  [/^עמוד תרומה כללי.*אתר/, 'site_donation'],
+  // 'עמוד תרומה כללי- אתר' (old page, also shared off the site): since 3.12 not the site's, falls through to 'donation'
   [/^פרויקט הנצחה/, 'memorial'],
   [/^תרומה כללית - הוראת קבע$/, 'items'],
   [/שק אוכל|food sack|sack of food|bag of food/i, 'site_donation'], // 2.11: home food-sack button (Hebrew + English pages)
