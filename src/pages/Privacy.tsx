@@ -11,7 +11,7 @@ export default function Privacy() {
   return (
     <div className="legal">
       <h1>מדיניות פרטיות ותקנון</h1>
-      <p className="updated">עמותת "חיים של אחרים" (ע"ר 580754083) · עודכן לאחרונה: נובמבר 2026</p>
+      <p className="updated">עמותת "חיים של אחרים" (ע"ר 580754083) · עודכן לאחרונה: דצמבר 2026</p>
 
       <div className="toc">
         <strong>תוכן העניינים:</strong><br />
@@ -25,6 +25,8 @@ export default function Privacy() {
       {/* ===== PRIVACY ===== */}
       <h2 id="privacy">1. מדיניות פרטיות</h2>
       <p>עמותת "חיים של אחרים" (ע"ר 580754083) ("העמותה", "אנחנו") מכבדת את פרטיות המשתמשים באתר זה. מדיניות זו מסבירה איזה מידע נאסף, כיצד נעשה בו שימוש, וכיצד אנו שומרים עליו.</p>
+      <p><strong>מי אחראי על המידע:</strong> העמותה היא בעלת מאגר המידע. ליצירת קשר בכל נושא של פרטיות: וואטסאפ או טלפון <a href="https://wa.me/972546881116" dir="ltr">054-6881116</a>, או <Link to="/contact">טופס יצירת הקשר באתר</Link>.</p>
+      <p><strong>האם חובה למסור פרטים:</strong> אין חובה חוקית למסור לנו מידע, ומסירתו תלויה ברצונכם ובהסכמתכם. בלי הפרטים המבוקשים בטופס לא נוכל לחזור אליכם, לטפל באימוץ או במתנה ולשלוח קבלה ותעודה. גלישה באתר אינה דורשת מסירת פרטים.</p>
 
       <h3>1.1 איזה מידע אנו אוספים</h3>
       <ul>
@@ -51,7 +53,7 @@ export default function Privacy() {
       <p>האתר עצמו אינו משתמש בעוגיות פרסום, מעקב או מדידה. נשמרות בדפדפן שלכם רק העדפות פשוטות (כמו הגדרות תפריט הנגישות), שאינן נשלחות אלינו, ומספר הביקור האקראי שמתואר למעלה, שנמחק בסגירת הלשונית. סרטונים ומפות משובצים מצדדים שלישיים (פייסבוק, יוטיוב, Waze, Google) עשויים לשמור עוגיות משלהם בהתאם למדיניות הפרטיות שלהם. ניתן לחסום או למחוק עוגיות דרך הגדרות הדפדפן.</p>
 
       <h3>1.5 זכויותיכם</h3>
-      <p>בהתאם לחוק הגנת הפרטיות, תשמ"א-1981, אתם זכאים לעיין במידע שנאסף עליכם, לבקש את תיקונו או מחיקתו, ולבטל הסכמה לדיוור. לפניות בנושא — ראו "יצירת קשר" בהמשך.</p>
+      <p>בהתאם לחוק הגנת הפרטיות, תשמ"א-1981, אתם זכאים לעיין במידע שנאסף עליכם (סעיף 13 לחוק), לבקש את תיקונו או מחיקתו (סעיף 14 לחוק), ולבטל בכל עת הסכמה לדיוור. לפניות בנושא — ראו "יצירת קשר" בהמשך.</p>
 
       <h3>1.6 אבטחת מידע</h3>
       <p>המידע נשמר כל עוד הוא נדרש לניהול התרומה/האימוץ ולעמידה בחובות הדין (כגון שמירת קבלות), ונגיש רק לצוות העמותה המורשה.</p>
@@ -98,7 +100,7 @@ function PrivacyEn() {
   return (
     <div className="legal">
       <h1>Privacy policy and terms</h1>
-      <p className="updated">Lives of Others (registered non-profit 580754083) · Last updated: November 2026 · This is a translation; the Hebrew version is the binding one.</p>
+      <p className="updated">Lives of Others (registered non-profit 580754083) · Last updated: December 2026 · This is a translation; the Hebrew version is the binding one.</p>
 
       <div className="toc">
         <strong>Contents:</strong><br />
@@ -111,6 +113,8 @@ function PrivacyEn() {
 
       <h2 id="privacy">1. Privacy policy</h2>
       <p>Lives of Others (registered non-profit 580754083) ("the nonprofit", "we") respects the privacy of the users of this website. This policy explains what information is collected, how it is used and how we protect it.</p>
+      <p><strong>Who is responsible for the information:</strong> the nonprofit is the database controller. For any privacy matter: WhatsApp or phone <a href="https://wa.me/972546881116" dir="ltr">054-6881116</a>, or <Link to="/en/contact">the contact form on the site</Link>.</p>
+      <p><strong>Do you have to give us details:</strong> there is no legal duty to give us information; it is up to you and your consent. Without the details a form asks for, we cannot get back to you, handle the adoption or gift, or send a receipt and certificate. Browsing the site requires no details.</p>
 
       <h3>1.1 What information we collect</h3>
       <ul>
@@ -137,7 +141,7 @@ function PrivacyEn() {
       <p>The site itself does not use advertising, tracking or measurement cookies. Only simple preferences (such as the accessibility menu settings), which are not sent to us, and the random visit number described above, deleted when you close the tab, are kept in your browser. Videos and maps embedded from third parties (Facebook, YouTube, Waze, Google) may set their own cookies under their own privacy policies. You can block or delete cookies in your browser settings.</p>
 
       <h3>1.5 Your rights</h3>
-      <p>Under the Israeli Protection of Privacy Law, 1981, you may review the information collected about you, ask for it to be corrected or deleted, and withdraw consent to mailings. For requests — see "Contact" below.</p>
+      <p>Under the Israeli Protection of Privacy Law, 1981, you may review the information collected about you (section 13 of the law), ask for it to be corrected or deleted (section 14), and withdraw consent to mailings at any time. For requests — see "Contact" below.</p>
 
       <h3>1.6 Information security</h3>
       <p>Information is kept as long as it is needed to manage the donation / adoption and to meet legal duties (such as keeping receipts), and is accessible only to the nonprofit's authorised team.</p>

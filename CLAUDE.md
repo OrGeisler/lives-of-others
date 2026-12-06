@@ -123,6 +123,11 @@ Live: https://lives-of-others.com · Admin: /admin · Two developers (Or, Lev), 
   `/en/accessibility` (`src/pages/Accessibility.tsx`; update its date/limitations when the site changes). Remaining axe
   contrast failures are the brand buttons (WhatsApp green, turquoise, pink with white text): pending the nonprofit's OK.
   No cookie banner: the site sets no tracking cookies (only embeds do); keep it that way or add consent first.
+- Privacy law (Amendment 13, in force 14.8.2025; checked against primary sources 6.12): no Israeli rule requires a cookie
+  banner (the site sets no cookies; YouTube via youtube-nocookie). Every form that asks for personal data must show the s.11
+  notice: voluntary + what happens without it, purpose, controller + contact, who receives it, right to see/correct
+  (Contact.tsx, Checkout.tsx; full text in Privacy.tsx). A new form → add the same notice. No registration / privacy officer
+  needed (small amuta); security regs "basic" level duties are the nonprofit's paperwork, not code.
 - Visit stats (12.11): our own, not a third-party tool. `src/lib/track.ts` posts page views + WhatsApp/payment clicks to
   `site_events` (anon insert only; no cookies/IP; random id in sessionStorage); admin → סטטיסטיקה reads `site_stats(days)`.
   Counts only on lives-of-others.com, never admin, bots/Playwright (`navigator.webdriver`) or a browser with a staff login.

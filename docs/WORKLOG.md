@@ -1,5 +1,6 @@
 # Work log (newest first, one line per task: date · who · what)
 
+- 2026-12-06 · Or (Claude) · Privacy (Amendment 13, primary sources): no cookie banner needed (site sets no cookies, verified on 16 pages); added s.11 notice (voluntary + consequence, purpose, controller contact, recipients, rights s.13/14) to contact + checkout forms and privacy page, HE+EN.
 - 2026-12-03 · Or (Claude) · Admin → תשלומים shows only site payments (removed the 'all Grow payments' view and the off-site/unknown notes); guide updated.
 - 2026-12-03 · Or (Claude) · Site memorial pages in Grow renamed '<name> - דרך האתר'; site_click now = page name has 'דרך האתר' (old memorial pages = from elsewhere).
 - 2026-12-03 · Or (Claude) · From 1.12 'from the site' = only the new page 'תרומה דרך האתר' (December old-page payments → general donations; Or's ₪1+₪2 tests marked TEST). In Grow: old test page off, old general page renamed 'עמוד תרומה כללי - לינק truma', required dog-name dropdown removed from new virtual + gift pages (list was stale, Yotam missing).
