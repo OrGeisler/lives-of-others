@@ -81,7 +81,7 @@ export default function Birthday() {
         <div className="bd-menu-inner">
           <div className="section-head reveal">
             <h2>{t('מחירון מתנות יום ההולדת 🎁', 'Birthday gift menu 🎁')}</h2>
-            <p>{t(`בחרו מתנה ל${name} — ותקבלו איגרת תודה אישית מהכלב החוגג.`, `Choose a gift for ${name || 'the birthday dog'} — and get a personal thank-you card from the birthday dog.`)} <Link to={to('/birthday-thanks')} style={{ color: '#E0678F', fontWeight: 700 }}>{t('(הצצה לאיגרת)', '(see the card)')}</Link></p>
+            <p>{t(`בחרו מתנה ל${name} — ותקבלו איגרת תודה אישית מהכלב החוגג.`, `Choose a gift for ${name || 'the birthday dog'} — and get a personal thank-you card from the birthday dog.`)} <Link to={to('/birthday-thanks')} style={{ color: '#CA295E', fontWeight: 700 }}>{t('(הצצה לאיגרת)', '(see the card)')}</Link></p>
           </div>
           <div className="bd-menu reveal">
             {GIFTS.map(g => (

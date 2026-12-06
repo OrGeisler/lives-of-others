@@ -120,8 +120,9 @@ Live: https://lives-of-others.com · Admin: /admin · Two developers (Or, Lev), 
 - Old phones: `vite.config.ts` uses `@vitejs/plugin-legacy` (Safari 13 / Chrome 80 + polyfills). Without it Vite 8
   targets 2023+ browsers and older iPhones get a white screen. Check after build: `npx es-check@8 es2020 'dist/assets/*.js' --module`.
 - Accessibility: own menu `src/components/A11yMenu.tsx` (no third-party widget) + statement `/accessibility` and
-  `/en/accessibility` (`src/pages/Accessibility.tsx`; update its date/limitations when the site changes). Remaining axe
-  contrast failures are the brand buttons (WhatsApp green, turquoise, pink with white text): pending the nonprofit's OK.
+  `/en/accessibility` (`src/pages/Accessibility.tsx`; update its date/limitations when the site changes). Brand colours fixed
+  6.12 (Or): WhatsApp green keeps its colour with dark text (`--wa-ink`), white-text turquoise uses `--gold-btn` (#1B7D87),
+  pink is #D42C63. axe color-contrast: 0 failures on 12 pages. New coloured button → check contrast (4.5:1) before shipping.
   No cookie banner: the site sets no tracking cookies (only embeds do); keep it that way or add consent first.
 - Privacy law (Amendment 13, in force 14.8.2025; checked against primary sources 6.12): no Israeli rule requires a cookie
   banner (the site sets no cookies; YouTube via youtube-nocookie). Every form that asks for personal data must show the s.11

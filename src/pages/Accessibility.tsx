@@ -11,7 +11,7 @@ export default function Accessibility() {
   if (en) return (
     <div className="legal">
       <h1>Accessibility statement</h1>
-      <p className="updated">Lives of Others (registered non-profit 580754083) · Last updated: October 2026</p>
+      <p className="updated">Lives of Others (registered non-profit 580754083) · Last updated: December 2026</p>
       <p>We want everyone, including people with disabilities, to be able to use this website: read about the dogs, donate, adopt virtually and contact us.</p>
       <h2>Accessibility level</h2>
       <p>The site was built to meet Israeli Standard 5568, based on WCAG 2.0 at level AA, and the Equal Rights for Persons with Disabilities (Service Accessibility Adjustments) Regulations, 2013. It was checked with automated testing (axe) and by hand on desktop and phone browsers.</p>
@@ -25,7 +25,6 @@ export default function Accessibility() {
       <h2>Known limitations</h2>
       <ul>
         <li>Embedded videos from Facebook and YouTube, and maps from Waze and Google, are third-party services that we don't control.</li>
-        <li>Some coloured buttons have lower contrast than the standard requires; the high-contrast mode in the menu fixes this, and we are working on it.</li>
       </ul>
       <h2>Contact us about accessibility</h2>
       <p>Ran into a problem? Something on the site isn't accessible to you? Tell us and we'll gladly help and fix it:</p>
@@ -39,7 +38,7 @@ export default function Accessibility() {
   return (
     <div className="legal">
       <h1>הצהרת נגישות</h1>
-      <p className="updated">עמותת "חיים של אחרים" (ע"ר 580754083) · עודכן לאחרונה: אוקטובר 2026</p>
+      <p className="updated">עמותת "חיים של אחרים" (ע"ר 580754083) · עודכן לאחרונה: דצמבר 2026</p>
       <p>אנחנו רוצים שכל אחד ואחת, כולל אנשים עם מוגבלות, יוכלו להשתמש באתר: לקרוא על הכלבים, לתרום, לאמץ וירטואלית וליצור איתנו קשר.</p>
 
       <h2>רמת הנגישות</h2>
@@ -56,7 +55,6 @@ export default function Accessibility() {
       <h2>מגבלות ידועות</h2>
       <ul>
         <li>סרטונים משובצים מפייסבוק ומיוטיוב ומפות של Waze ו-Google הם שירותים של צד שלישי שאינם בשליטתנו.</li>
-        <li>בחלק מהכפתורים הצבעוניים הניגודיות נמוכה מהנדרש בתקן. מצב "ניגודיות גבוהה" בתפריט פותר זאת, ואנחנו עובדים על תיקון.</li>
       </ul>
 
       <h2>פניות בנושא נגישות</h2>

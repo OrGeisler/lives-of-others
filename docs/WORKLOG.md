@@ -1,5 +1,6 @@
 # Work log (newest first, one line per task: date · who · what)
 
+- 2026-12-06 · Or (Claude) · Accessibility contrast: 119 axe failures (12 pages) → 0. Green keeps its colour with dark text, turquoise buttons #1B7D87, pink #D42C63; high-contrast mode already 0. Accessibility statement updated.
 - 2026-12-06 · Or (Claude) · Privacy (Amendment 13, primary sources): no cookie banner needed (site sets no cookies, verified on 16 pages); added s.11 notice (voluntary + consequence, purpose, controller contact, recipients, rights s.13/14) to contact + checkout forms and privacy page, HE+EN.
 - 2026-12-03 · Or (Claude) · Admin → תשלומים shows only site payments (removed the 'all Grow payments' view and the off-site/unknown notes); guide updated.
 - 2026-12-03 · Or (Claude) · Site memorial pages in Grow renamed '<name> - דרך האתר'; site_click now = page name has 'דרך האתר' (old memorial pages = from elsewhere).
