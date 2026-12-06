@@ -127,7 +127,7 @@ img[src$="/memorial-yair-bruce.jpg"] { object-position: 50% 25% !important; }
 .ft-brand img { width: 64px; height: 64px; border-radius: 50%; }
 .ft-brand strong { font: 800 20px 'Rubik', sans-serif; color: #fff; }
 .ft-brand span { color: #a9bfd0; font-size: 14.5px; line-height: 1.7; }
-.ft-donate { margin-top: 6px; background: #25D366; color: #fff; text-decoration: none; font-weight: 800; padding: 10px 20px; border-radius: 999px; }
+.ft-donate { margin-top: 6px; background: #25D366; color: var(--wa-ink, #0B3B1F); text-decoration: none; font-weight: 800; padding: 10px 20px; border-radius: 999px; }
 .ft-donate:hover { background: #1EBE5A; }
 .ft-col { display: flex; flex-direction: column; gap: 9px; }
 .ft-col h3 { margin: 0 0 4px; font: 800 16px 'Rubik', sans-serif; color: #fff; }
@@ -149,7 +149,7 @@ img[src$="/memorial-yair-bruce.jpg"] { object-position: 50% 25% !important; }
   .wa-float-wrap .wa-float svg { width: 24px; height: 24px; }
 }
 /* 13.10: dog card caption = pink tagline (like the virtual-adoption gallery); age at the end of the story */
-.dog-name-row .dog-meta.dog-tag { color: #E0678F; font-weight: 700; font-size: 14.5px; }
-.dog-modal-body .dog-age-end { font-weight: 800; color: #E0678F; }
+.dog-name-row .dog-meta.dog-tag { color: #D42C63; font-weight: 700; font-size: 14.5px; }
+.dog-modal-body .dog-age-end { font-weight: 800; color: #D42C63; }
 .dog-card-body .dog-name-row { flex-wrap: wrap; row-gap: 2px; }
 .dog-card-body .dog-name-row { flex-direction: column; align-items: flex-start; gap: 2px; }
