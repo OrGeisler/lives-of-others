@@ -58,7 +58,7 @@ export default function Contact() {
           <button type="submit">{t('שליחה בוואטסאפ 💬', 'Send on WhatsApp 💬')}</button>
           {sent
             ? <p className="form-hint">{t('✓ הפנייה נשמרה אצלנו ונחזור אליכם בהקדם. אם נפתח וואטסאפ, לחצו שם על "שליחה" כדי שההודעה תגיע גם לברי.', '✓ We received your message and will get back to you soon. If WhatsApp opened, tap "Send" there so it reaches Beri directly too.')}</p>
-            : <p className="form-hint">{t('הפנייה נשמרת אצלנו ונפתחת גם כהודעת וואטסאפ לברי.', 'We receive your message, and it also opens as a ready WhatsApp message to Beri.')} <a href={to('/privacy')} style={{ color: 'inherit' }}>{t('מדיניות פרטיות', 'Privacy policy')}</a></p>}
+            : <p className="form-hint">{t('הפנייה נשמרת אצלנו ונפתחת גם כהודעת וואטסאפ לברי.', 'We receive your message, and it also opens as a ready WhatsApp message to Beri.')} <br />{t('מסירת הפרטים אינה חובה לפי חוק, אבל בלעדיהם לא נוכל לחזור אליכם. הפרטים נשמרים אצל עמותת חיים של אחרים לטיפול בפנייה בלבד, ומועברים רק לספקים שמפעילים את האתר. אפשר לעיין בהם ולבקש לתקן או למחוק אותם.', "Giving these details is not required by law, but without them we cannot get back to you. They are kept by Lives of Others only to handle your message, and passed only to the providers that run the site. You can see them and ask to correct or delete them.")} <a href={to('/privacy')} style={{ color: 'inherit' }}>{t('מדיניות פרטיות', 'Privacy policy')}</a></p>}
         </form>
       </div>
     </section>
