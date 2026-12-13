@@ -94,7 +94,7 @@ Deno.serve(async req => {
     payer_name: pick(b, 'invoiceName', 'fullName', 'payerFullName'), payer_phone: pick(b, 'payerPhone', 'phone'), payer_email: pick(b, 'payerEmail', 'email'),
     source_link: pick(b, 'paymentLinkProcessId', 'processId', 'pageCode'),
     receipt_url: pick(b, 'invoiceURL', 'invoiceUrl', 'invoiceLink'),
-    raw: b, paid_at: paidAt, needs_review: true,
+    raw: b, paid_at: paidAt, needs_review: true, // the DB trigger payments_zz_minimize keeps only the needed keys
   }
 
   // Auto-match only successful payments, by phone. One person may have several donor rows (one per checkout).
