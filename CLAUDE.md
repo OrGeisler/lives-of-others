@@ -124,6 +124,10 @@ Live: https://lives-of-others.com · Admin: /admin · Two developers (Or, Lev), 
   6.12 (Or): WhatsApp green keeps its colour with dark text (`--wa-ink`), white-text turquoise uses `--gold-btn` (#1B7D87),
   pink is #D42C63. axe color-contrast: 0 failures on 12 pages. New coloured button → check contrast (4.5:1) before shipping.
   No cookie banner: the site sets no tracking cookies (only embeds do); keep it that way or add consent first.
+- Personal data minimization (Or, 13.12): trigger `payments_zz_minimize` keeps only `payment_raw_keep()` keys in
+  `payments.raw` (no card digits, ID numbers, IPs, name copies) and nulls payer name/phone/email on non-site payments.
+  Need a new Grow field? Add it to the keep list. `purge_personal_data()` runs daily (pg_cron): checkout forms never paid/started + orphan
+  checkout donors after 60 days (hand-entered rows and canceled gifts are never purged), handled contact messages after 1 year. New table with personal data → add it to the purge.
 - Privacy law (Amendment 13, in force 14.8.2025; checked against primary sources 6.12): no Israeli rule requires a cookie
   banner (the site sets no cookies; YouTube via youtube-nocookie). Every form that asks for personal data must show the s.11
   notice: voluntary + what happens without it, purpose, controller + contact, who receives it, right to see/correct
